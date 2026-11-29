@@ -1,24 +1,24 @@
 mod cells {
-    use std::path::Path;
+    use std::{path::Path, str::FromStr};
 
     use life::prelude::*;
     use pretty_assertions::assert_eq;
 
     #[test]
     fn should_be_creatable_when_empty() {
-        let cells = Cells::try_from(".").expect("valid cells");
+        let cells = Cells::from_str(".").expect("valid cells");
         assert!(cells.is_empty());
     }
 
     #[test]
     fn should_be_creatable_when_not_empty() {
-        let cells = Cells::try_from("x").expect("valid cells");
+        let cells = Cells::from_str("x").expect("valid cells");
         assert!(cells.contains(&Cell::new(0, 0)));
     }
 
     #[test]
     fn may_contain_many_rows() {
-        let cells = Cells::try_from(
+        let cells = Cells::from_str(
             r#"
 . . .
 . x .
@@ -31,7 +31,7 @@ mod cells {
 
     #[test]
     fn will_ignore_empty_rows() {
-        let cells = Cells::try_from(
+        let cells = Cells::from_str(
             r#"
 . . .
 
@@ -56,13 +56,13 @@ mod cells {
 
     #[test]
     fn will_be_creatable_from_empty() {
-        let cells = Cells::try_from("").expect("valid cells");
+        let cells = Cells::from_str("").expect("valid cells");
         assert!(cells.is_empty());
     }
 
     #[test]
     fn will_not_be_creatable_from_rows_of_different_lengths() {
-        let error = Cells::try_from(
+        let error = Cells::from_str(
             r#"
             |. . . . .
             |. . .
@@ -88,7 +88,7 @@ mod cells {
 
     #[test]
     fn rotate_0_degrees() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * * *
 . . * *
@@ -103,7 +103,7 @@ mod cells {
 
     #[test]
     fn rotate_90_degrees() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * * *
 . . * *
@@ -111,7 +111,7 @@ mod cells {
 "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
 . . *
 . . *
@@ -127,7 +127,7 @@ mod cells {
 
     #[test]
     fn rotate_180_degrees() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * * *
 . . * *
@@ -135,7 +135,7 @@ mod cells {
 "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
 * . . .
 * * . .
@@ -150,7 +150,7 @@ mod cells {
 
     #[test]
     fn rotate_270_degrees() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * * *
 . . * *
@@ -158,7 +158,7 @@ mod cells {
 "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
 * * *
 * * .
@@ -174,7 +174,7 @@ mod cells {
 
     #[test]
     fn rotate_360_degrees() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * * *
 . . * *

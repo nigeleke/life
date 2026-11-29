@@ -137,7 +137,8 @@ impl TryFrom<&Pattern> for World {
     type Error = WorldError;
 
     fn try_from(value: &Pattern) -> Result<Self, Self::Error> {
-        let cells = Cells::try_from(value.cells_str())?;
+        use std::str::FromStr;
+        let cells = Cells::from_str(value.cells_str())?;
         Ok(Self::from(cells))
     }
 }

@@ -92,10 +92,10 @@ impl DerefMut for Cells {
     }
 }
 
-impl TryFrom<&str> for Cells {
-    type Error = CellsError;
+impl std::str::FromStr for Cells {
+    type Err = CellsError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         use std::collections::HashSet;
 
         let mut lengths = HashSet::new();
@@ -127,8 +127,9 @@ impl TryFrom<&Path> for Cells {
     type Error = CellsError;
 
     fn try_from(value: &Path) -> Result<Self, Self::Error> {
+        use std::str::FromStr;
         let content = std::fs::read_to_string(value)?;
-        Cells::try_from(content.as_str())
+        Cells::from_str(content.as_str())
     }
 }
 

@@ -1,10 +1,10 @@
-use std::hint::black_box;
+use std::{hint::black_box, str::FromStr};
 
 use criterion::{Criterion, criterion_group, criterion_main};
 use life::prelude::*;
 
 fn load_beehive() -> World {
-    let cells = Cells::try_from(Pattern::Glider.cells_str()).expect("require valid pattern");
+    let cells = Cells::from_str(Pattern::Glider.cells_str()).expect("require valid pattern");
     World::from(cells)
 }
 

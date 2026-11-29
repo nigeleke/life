@@ -1,4 +1,6 @@
 mod world {
+    use std::str::FromStr;
+
     use life::prelude::{Bounds, Cell, Cells, Position, World};
     use pretty_assertions::assert_eq;
 
@@ -14,7 +16,7 @@ mod world {
     #[test]
     fn will_allow_world_limits_to_be_defined_when_all_enclosing() {
         let bounds = Bounds::new(0..=10, 0..=10);
-        let cells = Cells::try_from(
+        let cells = Cells::from_str(
             r#"
 * * *
 . . *
@@ -30,7 +32,7 @@ mod world {
     #[test]
     fn will_allow_world_limits_to_be_defined_when_restrictive() {
         let bounds = Bounds::new(0..=1, 0..=1);
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * *
 . . *
@@ -38,7 +40,7 @@ mod world {
 "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
 * *
 . .
@@ -62,7 +64,7 @@ mod world {
 
     #[test]
     fn will_allow_additional_cells_to_be_added_when_unbounded_world() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * *
 . . *
@@ -70,7 +72,7 @@ mod world {
 "#,
         )
         .expect("valid cells");
-        let additional_cells = Cells::try_from(
+        let additional_cells = Cells::from_str(
             r#"
 * * *
 * . .
@@ -78,7 +80,7 @@ mod world {
 "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
 * * * . . .
 . . * * * *
@@ -95,7 +97,7 @@ mod world {
     #[test]
     fn will_allow_additional_cells_to_be_added_when_bounded_world() {
         let bounds = Bounds::new(0..=2, 0..=4);
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 * * *
 . . *
@@ -103,7 +105,7 @@ mod world {
 "#,
         )
         .expect("valid cells");
-        let additional_cells = Cells::try_from(
+        let additional_cells = Cells::from_str(
             r#"
 * * *
 * . .
@@ -111,7 +113,7 @@ mod world {
 "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
 * * * . .
 . . * * *
@@ -136,14 +138,14 @@ mod world {
 
     #[test]
     fn will_be_pretty_printable_when_no_viewport_defined() {
-        let cells = Cells::try_from("* . * .").expect("valid cells");
+        let cells = Cells::from_str("* . * .").expect("valid cells");
         let world = World::from(cells);
         assert_eq!(world.to_string(), "*   *".to_string());
     }
 
     #[test]
     fn will_be_pretty_printable_when_viewport_defined() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
 . . . . . .
 * . . . . .

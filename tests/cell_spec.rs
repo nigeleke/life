@@ -1,10 +1,12 @@
 mod cell {
+    use std::str::FromStr;
+
     use life::prelude::*;
     use pretty_assertions::assert_eq;
 
     #[test]
     fn should_die_when_fewer_than_two_live_neighbours_as_if_by_under_population() {
-        let cells = Cells::try_from(
+        let cells = Cells::from_str(
             r#"
     . . .
     . x .
@@ -19,7 +21,7 @@ mod cell {
 
     #[test]
     fn should_die_when_more_than_three_live_neighbours_as_if_by_over_population() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
     x . . . x
     x x . x x
@@ -29,7 +31,7 @@ mod cell {
     "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
     x x . x x
     x x x x x
@@ -46,7 +48,7 @@ mod cell {
 
     #[test]
     fn should_survive_when_two_or_three_live_neighbours() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
     x x . . . .
     x x . . . .
@@ -56,7 +58,7 @@ mod cell {
     "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
     x x . . . .
     x x . . . .
@@ -74,7 +76,7 @@ mod cell {
 
     #[test]
     fn should_be_born_when_three_live_neighbours_as_if_by_reproduction() {
-        let initial_cells = Cells::try_from(
+        let initial_cells = Cells::from_str(
             r#"
     . x .
     . x .
@@ -82,7 +84,7 @@ mod cell {
     "#,
         )
         .expect("valid cells");
-        let expected_cells = Cells::try_from(
+        let expected_cells = Cells::from_str(
             r#"
     . . .
     x x x
